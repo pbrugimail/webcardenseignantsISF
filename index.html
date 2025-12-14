@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Carte de Noël 2025</title>
+
+<style>
+/* ---------------- GÉNÉRAL ---------------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('neige.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+/* ---------------- CARTE ---------------- */
+.card {
+    background: rgba(0,0,0,0.55);
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 2;
+}
+
+h1 {
+    font-size: 3em;
+    margin: 0;
+    animation: glow 2s infinite;
+}
+
+p {
+    font-size: 1.5em;
+    margin-top: 20px;
+}
+
+.signature {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+/* ---------------- BOUTON ---------------- */
+#playMusic {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 12px;
+    background: #e60000;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#playMusic:hover {
+    background: #b30000;
+    transform: scale(1.1);
+}
+
+/* ---------------- EFFETS ---------------- */
+@keyframes glow {
+    0%   { text-shadow: 0 0 5px #fff; }
+    50%  { text-shadow: 0 0 20px #ff0; }
+    100% { text-shadow: 0 0 5px #fff; }
+}
+
+/* Sapins */
+.tree {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-bottom: 50px solid green;
+    animation: sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+    from { transform: rotate(-2deg); }
+    to   { transform: rotate(2deg); }
+}
+
+/* Flocons */
+.flake {
+    position: absolute;
+    top: -10px;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(0); }
+    to   { transform: translateY(100vh); }
+}
+
+/* ---------------- FOOTER CRÉDITS ---------------- */
+.footer-music {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    font-size: 0.7em;           
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.2;
+    z-index: 10000;
+    text-shadow: 1px 1px 2px #000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- CARTE -->
+<div class="card">
+    <h1>🎄 Joyeuses Fêtes de Noël 2025 🎄</h1>
+    <p>Merci pour vos enseignements au Master ISF App ✨</p>
+    <div class="signature">— Pierre —</div>
+    <button id="playMusic">🎵 Écouter la musique de Noël</button>
+</div>
+
+<!-- MUSIQUE -->
+<audio id="musique" loop>
+    <source src="noel.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FOOTER CRÉDITS -->
+<div class="footer-music">
+    <div>Photo Author: Bob Canning. Free to use under the Unsplash License</div>
+    <div>Music Author: Clavier. Pixabay user_id:16027823 Free for use under the Pixabay Content License</div>
+</div>
+
+<script>
+const audio = document.getElementById('musique');
+const button = document.getElementById('playMusic');
+
+/* -------- MUSIQUE -------- */
+button.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play();
+        button.textContent = "⏸️ Mettre en pause la musique";
+    } else {
+        audio.pause();
+        button.textContent = "🎵 Écouter la musique de Noël";
+    }
+});
+
+/* -------- SAPINS -------- */
+for (let i = 0; i < 7; i++) {
+    const tree = document.createElement('div');
+    tree.className = 'tree';
+    tree.style.left = Math.random() * window.innerWidth + 'px';
+    document.body.appendChild(tree);
+}
+
+/* -------- FLOCONS -------- */
+for (let i = 0; i < 50; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'flake';
+    flake.style.left = Math.random() * window.innerWidth + 'px';
+    flake.style.animationDuration = (3 + Math.random() * 4) + 's';
+    flake.style.opacity = Math.random();
+    document.body.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
